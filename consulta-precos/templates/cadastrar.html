@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastrar produto{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <h1>Cadastrar produto</h1>
+  <p class="subtitulo">Campos com <span class="obrigatorio">*</span> são obrigatórios.</p>
+</div>
+
+<form class="cartao formulario" id="form-produto" novalidate autocomplete="off">
+  <div class="campo">
+    <label for="codigo_barras">Código de barras <span class="obrigatorio">*</span></label>
+    <div class="campo-com-botao">
+      <input id="codigo_barras" name="codigo_barras" inputmode="numeric" maxlength="14" required
+             placeholder="Bipe ou digite o código">
+      <button type="button" class="btn btn-secundario" id="btn-escanear-cadastro">{{ icone('camera') }} Escanear</button>
+    </div>
+    <small class="ajuda">EAN-13, EAN-8, UPC-A ou código interno (3 a 7 dígitos).</small>
+    <small class="erro-campo" data-erro="codigo_barras"></small>
+  </div>
+
+  <div class="campo">
+    <label for="nome">Nome do produto <span class="obrigatorio">*</span></label>
+    <input id="nome" name="nome" maxlength="200" required placeholder="Ex.: Arroz Tipo 1 5kg">
+    <small class="erro-campo" data-erro="nome"></small>
+  </div>
+
+  <div class="campo campo-preco">
+    <label for="preco">Preço de venda (R$) <span class="obrigatorio">*</span></label>
+    <input id="preco" name="preco" inputmode="decimal" required placeholder="0,00">
+    <small class="erro-campo" data-erro="preco"></small>
+  </div>
+
+  <div class="linha-2">
+    <div class="campo">
+      <label for="categoria">Categoria</label>
+      <input id="categoria" name="categoria" list="lista-categorias" maxlength="80" placeholder="Ex.: Limpeza">
+      <datalist id="lista-categorias"></datalist>
+      <small class="ajuda">Escolha uma existente ou digite uma nova.</small>
+    </div>
+    <div class="campo">
+      <label for="marca">Marca</label>
+      <input id="marca" name="marca" list="lista-marcas" maxlength="80" placeholder="Opcional">
+      <datalist id="lista-marcas"></datalist>
+    </div>
+  </div>
+
+  <div class="campo">
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" name="descricao" rows="3" maxlength="1000" placeholder="Opcional"></textarea>
+  </div>
+
+  <div class="acoes-form">
+    <a class="btn btn-secundario" href="{{ url_for('paginas.produtos') }}">Cancelar</a>
+    <button class="btn btn-primario btn-grande" type="submit">{{ icone('check') }} Salvar produto</button>
+  </div>
+</form>
+
+<div class="cartao sucesso-cadastro" id="sucesso" hidden>
+  <div class="sucesso-icone">{{ icone('check') }}</div>
+  <h2>Produto cadastrado!</h2>
+  <p id="sucesso-texto"></p>
+  <div class="acoes-form centro">
+    <a class="btn btn-secundario" id="sucesso-ver" href="#">Ver na consulta</a>
+    <button class="btn btn-primario" id="sucesso-novo">{{ icone('mais') }} Cadastrar outro</button>
+  </div>
+</div>
+{% endblock %}
+{% block modais %}{% include "_scanner.html" %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/zxing.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script src="{{ url_for('static', filename='js/cadastrar.js') }}"></script>
+{% endblock %}

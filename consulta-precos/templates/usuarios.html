@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Usuários{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <h1>Usuários</h1>
+  <p class="subtitulo">Quem pode acessar o sistema. <strong>Funcionários só consultam preços</strong>
+    (bipando, pela câmera ou digitando). Administradores fazem todo o resto: cadastrar, editar e alterar preços,
+    histórico, importar planilhas, backup e usuários.</p>
+</div>
+
+<form class="cartao formulario" id="form-usuario" novalidate autocomplete="off">
+  <h2>Novo usuário</h2>
+  <div class="linha-2">
+    <div class="campo">
+      <label for="u-nome">Nome de usuário</label>
+      <input id="u-nome" autocapitalize="none" maxlength="40" placeholder="Ex.: joao">
+      <small class="erro-campo" data-erro="nome"></small>
+    </div>
+    <div class="campo">
+      <label for="u-papel">Tipo</label>
+      <select id="u-papel">
+        <option value="funcionario">Funcionário</option>
+        <option value="admin">Administrador</option>
+      </select>
+    </div>
+  </div>
+  <div class="campo">
+    <label for="u-senha">Senha inicial (mínimo 6 caracteres)</label>
+    <input id="u-senha" type="password" autocomplete="new-password">
+    <small class="ajuda">Entregue a senha ao funcionário; ele pode trocá-la em “Trocar senha”, no menu.</small>
+    <small class="erro-campo" data-erro="senha"></small>
+  </div>
+  <div class="acoes-form"><button class="btn btn-primario" type="submit">{{ icone('mais') }} Criar usuário</button></div>
+</form>
+
+<div class="cartao tabela-cartao">
+  <div class="tabela-rolagem">
+    <table class="tabela" id="tabela-usuarios">
+      <thead><tr><th>Usuário</th><th>Tipo</th><th>Situação</th><th>Último acesso</th><th class="acoes">Ações</th></tr></thead>
+      <tbody><tr><td colspan="5" class="vazio">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/usuarios.js') }}"></script>
+{% endblock %}

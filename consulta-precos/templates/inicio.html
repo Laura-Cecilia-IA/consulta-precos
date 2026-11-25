@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<div class="inicio-hero">
+  <h1 class="inicio-titulo">Consulta de Preços</h1>
+  {% set admin = usuario and usuario.papel == 'admin' %}
+  <p class="subtitulo">{{ 'Consulte, cadastre e atualize preços em poucos segundos.' if admin else 'Bipe o produto, use a câmera ou digite o código para ver o preço.' }}</p>
+</div>
+
+{% include "_consulta.html" %}
+
+{% if admin %}
+<nav class="atalhos" aria-label="Acesso rápido">
+  <a class="atalho" href="{{ url_for('paginas.cadastrar') }}">{{ icone('mais') }}<span>Cadastrar produto</span></a>
+  <a class="atalho" href="{{ url_for('paginas.alterar_preco') }}">{{ icone('etiqueta') }}<span>Atualizar preços</span></a>
+  <a class="atalho" href="{{ url_for('paginas.produtos') }}">{{ icone('lista') }}<span>Lista de produtos</span></a>
+  <a class="atalho" href="{{ url_for('paginas.importar') }}">{{ icone('upload') }}<span>Importar planilha</span></a>
+  <a class="atalho" href="{{ url_for('paginas.historico') }}">{{ icone('historico') }}<span>Histórico</span></a>
+</nav>
+
+<section class="painel" id="painel" aria-label="Resumo do sistema">
+  <div class="indicadores">
+    <div class="indicador"><span class="indicador-valor" id="ind-produtos">–</span><span class="indicador-rotulo">Produtos cadastrados</span></div>
+    <div class="indicador"><span class="indicador-valor" id="ind-categorias">–</span><span class="indicador-rotulo">Categorias</span></div>
+    <div class="indicador"><span class="indicador-valor" id="ind-consultas">–</span><span class="indicador-rotulo">Consultas realizadas <small id="ind-consultas-hoje"></small></span></div>
+    <div class="indicador"><span class="indicador-valor" id="ind-alteracoes">–</span><span class="indicador-rotulo">Alterações de preço</span></div>
+  </div>
+
+  <div class="grade-3">
+    <div class="cartao">
+      <div class="cartao-topo"><h2>Últimas alterações de preço</h2><a href="{{ url_for('paginas.historico') }}">Ver todas</a></div>
+      <ul class="lista-simples" id="lista-alteracoes"><li class="vazio">Carregando…</li></ul>
+    </div>
+    <div class="cartao">
+      <div class="cartao-topo"><h2>Adicionados recentemente</h2><a href="{{ url_for('paginas.produtos') }}?ordem=atualizado">Ver todos</a></div>
+      <ul class="lista-simples" id="lista-recentes"><li class="vazio">Carregando…</li></ul>
+    </div>
+    <div class="cartao">
+      <div class="cartao-topo"><h2>Não encontrados nas consultas</h2></div>
+      <ul class="lista-simples" id="lista-nao-encontrados"><li class="vazio">Carregando…</li></ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block modais %}{% include "_scanner.html" %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/zxing.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script src="{{ url_for('static', filename='js/consulta.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inicio.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico de preços{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina com-acao">
+  <div>
+    <h1>Histórico de preços</h1>
+    <p class="subtitulo">Todas as alterações ficam registradas permanentemente.</p>
+  </div>
+  <a class="btn btn-secundario" id="btn-exportar" href="#">{{ icone('download') }} Exportar CSV</a>
+</div>
+
+<div class="aviso-produto cartao" id="aviso-produto" hidden>
+  <div>
+    <span class="rotulo-pequeno">Histórico do produto</span>
+    <h2 id="ap-nome"></h2>
+    <span class="rotulo-pequeno" id="ap-codigo"></span>
+  </div>
+  <div class="grafico-caixa"><canvas id="grafico-produto"></canvas></div>
+  <button class="btn btn-secundario" id="ap-limpar">{{ icone('fechar') }} Ver todos os produtos</button>
+</div>
+
+<form class="filtros cartao" id="filtros" autocomplete="off">
+  <div class="campo campo-busca">
+    <label for="f-q">Pesquisar</label>
+    <input id="f-q" type="search" placeholder="Nome ou código de barras">
+  </div>
+  <div class="campo">
+    <label for="f-inicio">De</label>
+    <input id="f-inicio" type="date">
+  </div>
+  <div class="campo">
+    <label for="f-fim">Até</label>
+    <input id="f-fim" type="date">
+  </div>
+  <div class="campo">
+    <label for="f-tipo">Tipo</label>
+    <select id="f-tipo">
+      <option value="">Todos os registros</option>
+      <option value="alteracoes">Somente alterações</option>
+      <option value="aumento">Aumentos</option>
+      <option value="reducao">Reduções</option>
+      <option value="cadastro">Preço inicial (cadastro)</option>
+    </select>
+  </div>
+</form>
+
+<div class="grade-2" id="graficos-gerais">
+  <div class="cartao">
+    <h2>Aumentos × reduções</h2>
+    <div class="grafico-caixa"><canvas id="grafico-tipos"></canvas></div>
+  </div>
+  <div class="cartao">
+    <h2>Maiores alterações (%)</h2>
+    <div class="grafico-caixa"><canvas id="grafico-maiores"></canvas></div>
+  </div>
+</div>
+
+<div class="cartao tabela-cartao">
+  <div class="tabela-rolagem">
+    <table class="tabela" id="tabela-historico">
+      <thead>
+        <tr>
+          <th>Data e hora</th><th>Produto</th><th>Código</th>
+          <th class="num">Anterior</th><th class="num">Novo</th><th class="num">Diferença</th>
+          <th class="num">Variação</th><th>Origem</th><th>Usuário</th><th class="acoes"></th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan="10" class="vazio">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="paginacao" id="paginacao"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/graficos.js') }}"></script>
+<script src="{{ url_for('static', filename='js/historico.js') }}"></script>
+{% endblock %}

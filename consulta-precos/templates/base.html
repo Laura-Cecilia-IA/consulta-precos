@@ -1,0 +1,87 @@
+{% from "_icones.html" import icone %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Consulta de Preços{% endblock %} · Consulta de Preços</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M7 7v10M10 7v10M13 7v10M16 7v10' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="marca" href="{{ url_for('paginas.inicio') }}">
+      <span class="marca-logo">{{ icone('camera') }}</span>
+      <span>Consulta<br><strong>de Preços</strong></span>
+    </a>
+    <nav class="menu">
+      {% set admin = usuario and usuario.papel == 'admin' %}
+      {% set itens = [
+        ('inicio', 'paginas.inicio', 'inicio', 'Início', true),
+        ('consultar', 'paginas.consultar', 'busca', 'Consultar produto', false),
+        ('cadastrar', 'paginas.cadastrar', 'mais', 'Cadastrar produto', true),
+        ('produtos', 'paginas.produtos', 'lista', 'Produtos cadastrados', true),
+        ('historico', 'paginas.historico', 'historico', 'Histórico de preços', true),
+        ('importar', 'paginas.importar', 'upload', 'Importar planilha', true),
+        ('backup', 'paginas.backup', 'escudo', 'Backup', true),
+        ('usuarios', 'auth.usuarios_pagina', 'usuario', 'Usuários', true),
+      ] %}
+      {% for chave, rota, ic, texto, so_admin in itens if admin or not so_admin %}
+      <a href="{{ url_for(rota) }}" class="{{ 'ativo' if pagina == chave }}">{{ icone(ic) }}<span>{{ texto }}</span></a>
+      {% endfor %}
+    </nav>
+    {% if usuario %}
+    <div class="operador">
+      <div class="operador-nome">{{ icone('usuario', 'ic ic-sm') }} <strong>{{ usuario.nome }}</strong> <small>· {{ usuario.papel_descricao }}</small></div>
+      <div class="operador-acoes">
+        <button type="button" class="btn btn-link btn-pequeno" id="btn-trocar-senha">Trocar senha</button>
+        <a class="btn btn-link btn-pequeno" href="{{ url_for('auth.sair') }}">Sair</a>
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+  <div class="sidebar-fundo" id="sidebar-fundo"></div>
+
+  <div class="principal">
+    <header class="topo-mobile">
+      <button class="btn-icone" id="abrir-menu" aria-label="Abrir menu">{{ icone('menu') }}</button>
+      <a href="{{ url_for('paginas.inicio') }}" class="topo-titulo">Consulta de Preços</a>
+    </header>
+    <main class="conteudo">
+      {% block conteudo %}{% endblock %}
+    </main>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <div class="modal" id="modal-confirmar" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-confirmar-titulo">
+      <h2 id="modal-confirmar-titulo"></h2>
+      <div class="modal-corpo" id="modal-confirmar-corpo"></div>
+      <div class="modal-acoes">
+        <button class="btn btn-secundario" data-acao="cancelar">Cancelar</button>
+        <button class="btn btn-primario" data-acao="confirmar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-senha" hidden>
+    <form class="modal-caixa" id="form-senha" novalidate>
+      <h2>Trocar minha senha</h2>
+      <div class="campo"><label for="senha-atual">Senha atual</label><input id="senha-atual" type="password" autocomplete="current-password"></div>
+      <div class="campo"><label for="senha-nova">Nova senha (mínimo 6 caracteres)</label><input id="senha-nova" type="password" autocomplete="new-password"></div>
+      <div class="campo"><label for="senha-nova2">Repita a nova senha</label><input id="senha-nova2" type="password" autocomplete="new-password"></div>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-secundario" data-fechar-senha>Cancelar</button>
+        <button type="submit" class="btn btn-primario">Salvar nova senha</button>
+      </div>
+    </form>
+  </div>
+
+  {% block modais %}{% endblock %}
+
+  <script>window.USUARIO = {{ usuario | tojson }};</script>
+  <script src="{{ url_for('static', filename='js/comum.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% from "_icones.html" import icone %}
+<div class="modal" id="modal-scanner" hidden>
+  <div class="modal-caixa modal-scanner" role="dialog" aria-modal="true" aria-labelledby="scanner-titulo">
+    <div class="modal-topo">
+      <h2 id="scanner-titulo">Escanear código de barras</h2>
+      <button class="btn-icone" data-scanner="fechar" aria-label="Fechar">{{ icone('fechar') }}</button>
+    </div>
+    <div class="scanner-video">
+      <video id="scanner-video" playsinline muted></video>
+      <div class="scanner-mira"><span></span></div>
+    </div>
+    <p class="scanner-status" id="scanner-status">Iniciando a câmera…</p>
+    <div class="scanner-controles">
+      <label for="scanner-camera" class="sr-only">Câmera</label>
+      <select id="scanner-camera" hidden></select>
+      <button class="btn btn-secundario" data-scanner="trocar" id="scanner-trocar" hidden>Trocar câmera</button>
+      <button class="btn btn-perigo" data-scanner="fechar">Parar leitura</button>
+    </div>
+  </div>
+</div>

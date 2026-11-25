@@ -1,0 +1,48 @@
+{% extends "base_simples.html" %}
+{% block titulo %}Primeiro acesso{% endblock %}
+{% block conteudo %}
+<form class="cartao formulario-acesso" id="form-configurar" novalidate autocomplete="off">
+  <h1>Primeiro acesso</h1>
+  <p class="subtitulo">Crie o usuário <strong>administrador</strong>. Ele poderá cadastrar os demais funcionários.</p>
+  <div class="campo">
+    <label for="codigo">Código de configuração</label>
+    <input id="codigo" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" required autofocus>
+    <small class="ajuda">Por segurança, o código fica no arquivo <code>data/codigo_configuracao.txt</code>
+      (no computador ou servidor onde o sistema está instalado). Também aparece na janela do sistema ao iniciar.</small>
+    <small class="erro-campo" data-erro="codigo"></small>
+  </div>
+  <div class="campo">
+    <label for="nome">Nome de usuário do administrador</label>
+    <input id="nome" autocomplete="username" autocapitalize="none" placeholder="Ex.: gerente" required>
+    <small class="erro-campo" data-erro="nome"></small>
+  </div>
+  <div class="campo">
+    <label for="senha">Senha (mínimo 6 caracteres)</label>
+    <input id="senha" type="password" autocomplete="new-password" required>
+    <small class="erro-campo" data-erro="senha"></small>
+  </div>
+  <div class="campo">
+    <label for="senha2">Repita a senha</label>
+    <input id="senha2" type="password" autocomplete="new-password" required>
+    <small class="erro-campo" data-erro="senha_confirmacao"></small>
+  </div>
+  <button class="btn btn-primario btn-grande" type="submit" style="width:100%">Criar administrador e entrar</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  const form = document.getElementById('form-configurar');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value;
+    if (v('senha') !== v('senha2')) { App.marcarErros(form, { senha_confirmacao: 'As senhas não conferem.' }); return; }
+    try {
+      await App.api('/api/auth/configurar', { method: 'POST', body: { codigo: v('codigo'), nome: v('nome'), senha: v('senha'), senha_confirmacao: v('senha2') } });
+      location.href = '/';
+    } catch (err) {
+      App.marcarErros(form, (err.dados && err.dados.campos) || {});
+      App.toast(err.message, 'erro');
+    }
+  });
+</script>
+{% endblock %}

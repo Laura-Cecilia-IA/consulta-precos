@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Sem permissão' if sem_permissao else ('Erro' if erro_interno else 'Página não encontrada') }}{% endblock %}
+{% block conteudo %}
+<div class="cartao centro" style="max-width:520px;margin:60px auto">
+  {% if sem_permissao %}
+  <h1>Sem permissão</h1>
+  <p>Esta área é exclusiva de administradores. Peça ajuda ao responsável pelo sistema.</p>
+  {% elif erro_interno %}
+  <h1>Algo deu errado</h1>
+  <p>Ocorreu um erro inesperado. Seus dados não foram afetados.</p>
+  {% else %}
+  <h1>Página não encontrada</h1>
+  <p>O endereço acessado não existe ou o produto foi excluído.</p>
+  {% endif %}
+  <a class="btn btn-primario" href="{{ url_for('paginas.inicio') }}">Voltar ao início</a>
+</div>
+{% endblock %}

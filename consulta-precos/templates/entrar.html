@@ -1,0 +1,39 @@
+{% extends "base_simples.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<form class="cartao formulario-acesso" id="form-entrar" novalidate autocomplete="on">
+  <h1>Entrar</h1>
+  <div class="campo">
+    <label for="nome">Usuário</label>
+    <input id="nome" name="username" autocomplete="username" autocapitalize="none" required autofocus>
+  </div>
+  <div class="campo">
+    <label for="senha">Senha</label>
+    <input id="senha" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <label class="check-linha"><input type="checkbox" id="lembrar" checked><span>Manter conectado neste aparelho</span></label>
+  <button class="btn btn-primario btn-grande" type="submit" style="width:100%">Entrar</button>
+  <p class="rotulo-pequeno centro" style="margin-top:14px">Esqueceu a senha? Peça ao administrador para redefinir.</p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  const form = document.getElementById('form-entrar');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      const d = await App.api('/api/auth/entrar', { method: 'POST', body: {
+        nome: form.nome.value, senha: form.senha.value, lembrar: document.getElementById('lembrar').checked,
+        proximo: {{ proximo | tojson }} } });
+      location.href = d.proximo;
+    } catch (err) {
+      App.toast(err.message, 'erro');
+      form.senha.value = '';
+      form.senha.focus();
+      btn.disabled = false;
+    }
+  });
+</script>
+{% endblock %}

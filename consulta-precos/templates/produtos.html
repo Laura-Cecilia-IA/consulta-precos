@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block titulo %}Produtos cadastrados{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina com-acao">
+  <div>
+    <h1>Produtos cadastrados</h1>
+    <p class="subtitulo" id="total-produtos">Carregando…</p>
+  </div>
+  <a class="btn btn-primario" href="{{ url_for('paginas.cadastrar') }}">{{ icone('mais') }} Cadastrar produto</a>
+</div>
+
+<form class="filtros cartao" id="filtros" autocomplete="off">
+  <div class="campo campo-busca">
+    <label for="f-q">Pesquisar</label>
+    <input id="f-q" type="search" placeholder="Nome ou código de barras">
+  </div>
+  <div class="campo">
+    <label for="f-categoria">Categoria</label>
+    <select id="f-categoria"><option value="">Todas</option></select>
+  </div>
+  <div class="campo">
+    <label for="f-ordem">Ordenar por</label>
+    <select id="f-ordem">
+      <option value="nome:asc">Nome (A–Z)</option>
+      <option value="nome:desc">Nome (Z–A)</option>
+      <option value="preco:asc">Menor preço</option>
+      <option value="preco:desc">Maior preço</option>
+      <option value="atualizado:desc">Atualizados recentemente</option>
+    </select>
+  </div>
+</form>
+
+<div class="cartao tabela-cartao">
+  <div class="tabela-rolagem">
+    <table class="tabela" id="tabela-produtos">
+      <thead>
+        <tr>
+          <th>Nome</th><th>Código de barras</th><th>Categoria</th><th>Marca</th>
+          <th class="num">Preço atual</th><th>Última atualização</th><th class="acoes">Ações</th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan="7" class="vazio">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="paginacao" id="paginacao"></div>
+</div>
+{% endblock %}
+{% block modais %}
+<div class="modal" id="modal-detalhes" hidden>
+  <div class="modal-caixa modal-largo" role="dialog" aria-modal="true" aria-labelledby="det-nome">
+    <div class="modal-topo">
+      <h2 id="det-nome"></h2>
+      <button class="btn-icone" data-fechar aria-label="Fechar">{{ icone('fechar') }}</button>
+    </div>
+    <div class="detalhes-grade">
+      <div class="preco-destaque pequeno" id="det-preco"></div>
+      <dl class="dados" id="det-dados"></dl>
+    </div>
+    <h3>Evolução do preço</h3>
+    <div class="grafico-caixa"><canvas id="det-grafico"></canvas></div>
+    <div class="modal-acoes">
+      <a class="btn btn-secundario" id="det-historico" href="#">{{ icone('historico') }} Histórico completo</a>
+      <a class="btn btn-primario" id="det-editar" href="#">{{ icone('editar') }} Editar / alterar preço</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/graficos.js') }}"></script>
+<script src="{{ url_for('static', filename='js/produtos.js') }}"></script>
+{% endblock %}

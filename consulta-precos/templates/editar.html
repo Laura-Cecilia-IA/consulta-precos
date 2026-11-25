@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar produto' if produto_id else 'Atualizar preço' }}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <h1 id="titulo-editar">{{ 'Editar produto' if produto_id else 'Atualizar preço' }}</h1>
+  <p class="subtitulo" id="subtitulo-editar">{{ '' if produto_id else 'Procure o produto pelo código de barras ou pelo nome.' }}</p>
+</div>
+
+<section id="etapa-busca" {% if produto_id %}hidden{% endif %}>
+  <form class="consulta-form compacto" id="busca-form" autocomplete="off">
+    <div class="consulta-campo">
+      {{ icone('busca', 'ic consulta-lupa') }}
+      <input id="busca-termo" type="search" placeholder="Bipe, digite o código ou o nome…" autofocus>
+    </div>
+    <div class="consulta-botoes">
+      <button class="btn btn-primario" type="submit">{{ icone('busca') }} Procurar</button>
+      <button class="btn btn-secundario" type="button" id="btn-escanear">{{ icone('camera') }} Escanear</button>
+    </div>
+  </form>
+  <div id="busca-resultado"></div>
+</section>
+
+<section id="etapa-edicao" hidden>
+  <div class="cartao preco-cartao">
+    <div class="preco-cartao-info">
+      <span class="rotulo-pequeno" id="ed-codigo"></span>
+      <h2 id="ed-nome"></h2>
+      <span class="rotulo-pequeno" id="ed-atualizado"></span>
+    </div>
+    <form id="form-preco" class="preco-form" novalidate autocomplete="off">
+      <div class="preco-atual">
+        <span class="rotulo-pequeno">Preço atual</span>
+        <strong id="ed-preco-atual"></strong>
+      </div>
+      {% if usuario and usuario.papel == 'admin' %}
+      <div class="campo">
+        <label for="novo-preco">Novo preço (R$)</label>
+        <input id="novo-preco" inputmode="decimal" placeholder="0,00" class="input-preco">
+        <small class="erro-campo" data-erro="novo-preco"></small>
+        <small class="ajuda" id="ed-variacao"></small>
+      </div>
+      <button class="btn btn-primario btn-grande" type="submit">{{ icone('etiqueta') }} Atualizar preço</button>
+      {% else %}
+      <p class="rotulo-pequeno">Somente administradores podem alterar o preço.</p>
+      {% endif %}
+    </form>
+  </div>
+
+  <details class="cartao" id="detalhes-dados" {% if produto_id %}open{% endif %}>
+    <summary><h2>Dados do produto</h2><span class="rotulo-pequeno">nome, código, categoria, marca e descrição</span></summary>
+    <form class="formulario" id="form-dados" novalidate autocomplete="off">
+      <div class="campo">
+        <label for="codigo_barras">Código de barras <span class="obrigatorio">*</span></label>
+        <input id="codigo_barras" name="codigo_barras" inputmode="numeric" maxlength="14" required>
+        <small class="erro-campo" data-erro="codigo_barras"></small>
+      </div>
+      <div class="campo">
+        <label for="nome">Nome do produto <span class="obrigatorio">*</span></label>
+        <input id="nome" name="nome" maxlength="200" required>
+        <small class="erro-campo" data-erro="nome"></small>
+      </div>
+      <div class="linha-2">
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <input id="categoria" name="categoria" list="lista-categorias" maxlength="80">
+          <datalist id="lista-categorias"></datalist>
+        </div>
+        <div class="campo">
+          <label for="marca">Marca</label>
+          <input id="marca" name="marca" list="lista-marcas" maxlength="80">
+          <datalist id="lista-marcas"></datalist>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" rows="3" maxlength="1000"></textarea>
+      </div>
+      <div class="acoes-form">
+        <a class="btn btn-secundario" id="btn-cancelar-edicao" href="{{ url_for('paginas.produtos') }}">Cancelar</a>
+        <button class="btn btn-primario" type="submit">{{ icone('check') }} Salvar alterações</button>
+      </div>
+    </form>
+  </details>
+
+  <div class="acoes-rodape">
+    <a class="btn btn-link" id="ed-ver-historico" href="#">{{ icone('historico') }} Ver histórico de preços</a>
+    {% if usuario and usuario.papel == 'admin' %}
+    <button class="btn btn-link" id="ed-outro" type="button">{{ icone('busca') }} Atualizar outro produto</button>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block modais %}{% include "_scanner.html" %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/zxing.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script>window.PRODUTO_ID = {{ produto_id | tojson }};</script>
+<script src="{{ url_for('static', filename='js/editar.js') }}"></script>
+{% endblock %}

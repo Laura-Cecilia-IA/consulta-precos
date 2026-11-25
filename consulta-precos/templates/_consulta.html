@@ -1,0 +1,18 @@
+{# Componente de consulta — usado na página inicial e em "Consultar produto". #}
+{% from "_icones.html" import icone %}
+<section class="consulta" id="consulta">
+  <form class="consulta-form" id="consulta-form" autocomplete="off">
+    <label class="consulta-label" for="consulta-termo">Código de barras ou nome do produto</label>
+    <div class="consulta-campo">
+      {{ icone('busca', 'ic consulta-lupa') }}
+      <input id="consulta-termo" name="termo" type="search" inputmode="search"
+             placeholder="Bipe, digite o código ou o nome…" autofocus enterkeyhint="search">
+    </div>
+    <div class="consulta-botoes">
+      <button class="btn btn-primario btn-grande" type="submit">{{ icone('busca') }} Consultar</button>
+      <button class="btn btn-secundario btn-grande" type="button" id="btn-escanear">{{ icone('camera') }} Escanear pela câmera</button>
+    </div>
+    <p class="dica">Leitor de código de barras (USB/Bluetooth): basta bipar — a consulta é feita automaticamente.</p>
+  </form>
+  <div id="consulta-resultado" class="consulta-resultado" aria-live="polite"></div>
+</section>

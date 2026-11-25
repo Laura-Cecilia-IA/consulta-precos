@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block titulo %}Importar planilha{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina">
+  <h1>Importar produtos</h1>
+  <p class="subtitulo">Cadastre muitos produtos de uma vez com uma planilha Excel (.xlsx) ou CSV.</p>
+</div>
+
+<section id="etapa-arquivo">
+  <div class="cartao">
+    <form id="form-arquivo">
+      <label class="area-arquivo" id="area-arquivo" for="arquivo">
+        {{ icone('arquivo', 'ic ic-grande') }}
+        <strong>Clique para escolher a planilha</strong>
+        <span>ou arraste o arquivo para cá (.xlsx ou .csv)</span>
+        <span class="arquivo-nome" id="arquivo-nome"></span>
+        <input type="file" id="arquivo" name="arquivo" accept=".xlsx,.csv" hidden>
+      </label>
+      <div class="acoes-form">
+        <button class="btn btn-primario btn-grande" type="submit" id="btn-previa" disabled>{{ icone('olho') }} Ver prévia</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grade-2">
+    <div class="cartao">
+      <h2>Modelo de planilha</h2>
+      <p>Colunas: <strong>Nome do produto</strong>, <strong>Código de barras</strong>, <strong>Preço</strong>,
+        Categoria, Marca e Descrição (as três últimas são opcionais).</p>
+      <div class="botoes-linha">
+        <a class="btn btn-secundario" href="/api/importacao/modelo.xlsx">{{ icone('download') }} Modelo Excel</a>
+        <a class="btn btn-secundario" href="/api/importacao/modelo.csv">{{ icone('download') }} Modelo CSV</a>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Importações anteriores</h2>
+      <ul class="lista-simples" id="lista-importacoes"><li class="vazio">Carregando…</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="etapa-previa" hidden>
+  <div class="cartao">
+    <div class="cartao-topo">
+      <h2>Prévia: <span id="pv-arquivo"></span></h2>
+      <a class="btn btn-link" id="pv-erros" href="#" hidden>{{ icone('download') }} Baixar erros</a>
+    </div>
+    <div class="resumo-importacao" id="pv-resumo"></div>
+    <div class="aviso" id="pv-aviso-atualizar" hidden>
+      <label class="check-linha">
+        <input type="checkbox" id="pv-marcar-todos">
+        <span><strong>Atualizar o preço dos produtos que já existem</strong> (marque abaixo quais).
+          Somente o preço é alterado; nome e demais dados são mantidos.</span>
+      </label>
+    </div>
+    <div class="abas" id="pv-abas"></div>
+    <div class="tabela-rolagem tabela-alta">
+      <table class="tabela" id="pv-tabela">
+        <thead><tr><th></th><th>Linha</th><th>Produto</th><th>Código</th><th class="num">Preço</th><th>Situação</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="acoes-form">
+      <button class="btn btn-secundario" id="pv-cancelar">Cancelar importação</button>
+      <button class="btn btn-primario btn-grande" id="pv-confirmar">{{ icone('check') }} Confirmar importação</button>
+    </div>
+  </div>
+</section>
+
+<section id="etapa-relatorio" hidden>
+  <div class="cartao centro">
+    <div class="sucesso-icone">{{ icone('check') }}</div>
+    <h2>Importação concluída</h2>
+    <div class="resumo-importacao" id="rel-resumo"></div>
+    <div class="botoes-linha centro">
+      <a class="btn btn-secundario" id="rel-erros" href="#" hidden>{{ icone('download') }} Baixar relatório de erros</a>
+      <a class="btn btn-secundario" href="{{ url_for('paginas.produtos') }}">{{ icone('lista') }} Ver produtos</a>
+      <button class="btn btn-primario" id="rel-nova">{{ icone('upload') }} Nova importação</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/importar.js') }}"></script>
+{% endblock %}

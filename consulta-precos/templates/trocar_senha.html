@@ -1,0 +1,36 @@
+{% extends "base_simples.html" %}
+{% block titulo %}Definir nova senha{% endblock %}
+{% block conteudo %}
+<form class="cartao formulario-acesso" id="form-nova-senha" novalidate>
+  <h1>Defina sua senha</h1>
+  <p class="subtitulo">Olá, <strong>{{ usuario.nome }}</strong>. Você entrou com uma senha provisória.
+    Crie agora a sua senha pessoal para continuar.</p>
+  <div class="campo">
+    <label for="atual">Senha provisória</label>
+    <input id="atual" type="password" autocomplete="current-password" autofocus>
+  </div>
+  <div class="campo">
+    <label for="nova">Nova senha (mínimo 6 caracteres)</label>
+    <input id="nova" type="password" autocomplete="new-password">
+  </div>
+  <div class="campo">
+    <label for="nova2">Repita a nova senha</label>
+    <input id="nova2" type="password" autocomplete="new-password">
+  </div>
+  <button class="btn btn-primario btn-grande" type="submit" style="width:100%">Salvar e entrar</button>
+  <p class="centro" style="margin-top:12px"><a href="{{ url_for('auth.sair') }}">Sair</a></p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById('form-nova-senha').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value;
+    if (v('nova') !== v('nova2')) { App.toast('As senhas novas não conferem.', 'erro'); return; }
+    try {
+      await App.api('/api/auth/senha', { method: 'POST', body: { senha_atual: v('atual'), senha_nova: v('nova'), senha_confirmacao: v('nova2') } });
+      location.href = '/';
+    } catch (err) { App.toast(err.message, 'erro'); }
+  });
+</script>
+{% endblock %}

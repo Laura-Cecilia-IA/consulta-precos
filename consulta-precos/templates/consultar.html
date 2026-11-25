@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Consultar produto{% endblock %}
+{% block conteudo %}
+<div class="cabecalho-pagina centro">
+  <h1>Consultar produto</h1>
+  <p class="subtitulo">Bipe o produto, use a câmera ou digite o código / nome.</p>
+</div>
+{% include "_consulta.html" %}
+{% endblock %}
+{% block modais %}{% include "_scanner.html" %}{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/zxing.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script src="{{ url_for('static', filename='js/consulta.js') }}"></script>
+<script>Consulta.iniciar({ autoScan: new URLSearchParams(location.search).get('scan') === '1' });</script>
+{% endblock %}
